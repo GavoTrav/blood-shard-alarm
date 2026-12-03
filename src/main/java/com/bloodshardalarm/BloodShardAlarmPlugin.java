@@ -1,9 +1,7 @@
 package com.bloodshardalarm;
 
 import com.google.inject.Provides;
-import java.io.BufferedInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.file.StandardCopyOption;
 import java.time.Duration;
 import java.time.Instant;
@@ -21,10 +19,7 @@ import java.util.stream.Collectors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
-import javax.sound.sampled.AudioFormat;
-import javax.sound.sampled.Clip;
 import javax.inject.Inject;
-import javax.sound.sampled.AudioSystem;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
@@ -908,13 +903,7 @@ public class BloodShardAlarmPlugin extends Plugin
 	{
 		try
 		{
-			AudioFormat format = new AudioFormat(44100, 16, 1, true, false);
-			byte[] silence = new byte[4410];
-			Clip clip = AudioSystem.getClip();
-			clip.open(format, silence, 0, silence.length);
-			clip.start();
-			clip.drain();
-			clip.close();
+			audioPlayer.play(BloodShardAlarmPlugin.class, "silence.wav", 0f);
 		}
 		catch (Exception e)
 		{
@@ -970,10 +959,14 @@ public class BloodShardAlarmPlugin extends Plugin
 		Filepath source = picked.get(0);
 		executor.submit(() ->
 		{
-			try (InputStream in = new BufferedInputStream(source.openInputStream()))
+			try
 			{
-				// make sure Java can actually play it before we keep it
-				AudioSystem.getAudioInputStream(in).close();
+				// make sure it can actually be played before we keep it (played near silently)
+				audioPlayer.play(source, -60f);
+			}
+			catch (IllegalArgumentException e)
+			{
+				// the file loaded fine, this sound device just can't go that quiet
 			}
 			catch (Exception e)
 			{
