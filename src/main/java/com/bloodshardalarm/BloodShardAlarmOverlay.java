@@ -1,4 +1,4 @@
-package com.bloodshardnotifier;
+package com.bloodshardalarm;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -19,18 +19,18 @@ import net.runelite.client.ui.overlay.OverlayLayer;
 import net.runelite.client.ui.overlay.OverlayPosition;
 import net.runelite.client.ui.overlay.OverlayUtil;
 
-class BloodShardNotifierOverlay extends Overlay
+class BloodShardAlarmOverlay extends Overlay
 {
 	private static final Color RED = new Color(220, 20, 20);
 	private static final Color RED_FILL = new Color(220, 20, 20, 60);
 	private static final String BANNER = "BLOOD SHARD ON THE GROUND!";
 
 	private final Client client;
-	private final BloodShardNotifierPlugin plugin;
-	private final BloodShardNotifierConfig config;
+	private final BloodShardAlarmPlugin plugin;
+	private final BloodShardAlarmConfig config;
 
 	@Inject
-	BloodShardNotifierOverlay(Client client, BloodShardNotifierPlugin plugin, BloodShardNotifierConfig config)
+	BloodShardAlarmOverlay(Client client, BloodShardAlarmPlugin plugin, BloodShardAlarmConfig config)
 	{
 		this.client = client;
 		this.plugin = plugin;

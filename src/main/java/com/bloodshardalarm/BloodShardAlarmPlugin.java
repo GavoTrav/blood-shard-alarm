@@ -1,4 +1,4 @@
-package com.bloodshardnotifier;
+package com.bloodshardalarm;
 
 import com.google.inject.Provides;
 import java.time.Duration;
@@ -46,11 +46,11 @@ import net.runelite.client.ui.overlay.OverlayManager;
 
 @Slf4j
 @PluginDescriptor(
-	name = "Blood Shard Notifier",
+	name = "Blood Shard Alarm",
 	description = "Keeps notifying you when a blood shard drops until you pick it up",
 	tags = {"blood", "shard", "vyre", "vyrewatch", "darkmeyer", "drop", "notify", "loot"}
 )
-public class BloodShardNotifierPlugin extends Plugin
+public class BloodShardAlarmPlugin extends Plugin
 {
 	private static final String NAG = "Blood shard on the ground! Pick it up!";
 
@@ -76,10 +76,10 @@ public class BloodShardNotifierPlugin extends Plugin
 	private OverlayManager overlayManager;
 
 	@Inject
-	private BloodShardNotifierOverlay overlay;
+	private BloodShardAlarmOverlay overlay;
 
 	@Inject
-	private BloodShardNotifierConfig config;
+	private BloodShardAlarmConfig config;
 
 	private final Map<WorldPoint, Instant> shardTiles = new HashMap<>();
 	// checked next tick, after the inventory updates
@@ -362,7 +362,7 @@ public class BloodShardNotifierPlugin extends Plugin
 				{
 					try
 					{
-						audioPlayer.play(BloodShardNotifierPlugin.class, "alarm.wav", gain);
+						audioPlayer.play(BloodShardAlarmPlugin.class, "alarm.wav", gain);
 					}
 					catch (Exception e)
 					{
@@ -412,8 +412,8 @@ public class BloodShardNotifierPlugin extends Plugin
 	}
 
 	@Provides
-	BloodShardNotifierConfig provideConfig(ConfigManager configManager)
+	BloodShardAlarmConfig provideConfig(ConfigManager configManager)
 	{
-		return configManager.getConfig(BloodShardNotifierConfig.class);
+		return configManager.getConfig(BloodShardAlarmConfig.class);
 	}
 }

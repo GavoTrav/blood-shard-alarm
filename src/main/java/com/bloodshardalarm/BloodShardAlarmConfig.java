@@ -1,4 +1,4 @@
-package com.bloodshardnotifier;
+package com.bloodshardalarm;
 
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
@@ -7,10 +7,10 @@ import net.runelite.client.config.Notification;
 import net.runelite.client.config.Range;
 import net.runelite.client.config.Units;
 
-@ConfigGroup(BloodShardNotifierConfig.GROUP)
-public interface BloodShardNotifierConfig extends Config
+@ConfigGroup(BloodShardAlarmConfig.GROUP)
+public interface BloodShardAlarmConfig extends Config
 {
-	String GROUP = "bloodshardnotifier";
+	String GROUP = "bloodshardalarm";
 
 	@ConfigItem(
 		keyName = "notification",

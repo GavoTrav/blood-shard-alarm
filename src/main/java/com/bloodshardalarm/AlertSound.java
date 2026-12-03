@@ -1,4 +1,4 @@
-package com.bloodshardnotifier;
+package com.bloodshardalarm;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

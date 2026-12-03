@@ -1,4 +1,4 @@
-# Blood Shard Notifier
+# Blood Shard Alarm
 
 Alerts you when a blood shard drops and keeps going until you pick it up.
 
