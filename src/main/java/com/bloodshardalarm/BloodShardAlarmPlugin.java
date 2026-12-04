@@ -121,6 +121,8 @@ public class BloodShardAlarmPlugin extends Plugin
 	}
 
 	private final List<GroundLoot> groundLoot = new ArrayList<>();
+	// Darkmeyer, where vyres and Vyrewatch Sentinels drop blood shards
+	private static final Set<Integer> VYRE_REGIONS = Set.of(14388, 14389, 14644, 14645);
 	private Set<Integer> highlightIds = Collections.emptySet();
 	private Set<Integer> soundIds = Collections.emptySet();
 	private static final String SHARD_COUNT_KEY = "shardCount";
@@ -193,7 +195,10 @@ public class BloodShardAlarmPlugin extends Plugin
 			if (client.getGameState() == GameState.LOGGED_IN)
 			{
 				lastInventoryCount = inventoryShardCount();
-				scanScene();
+				if (inVyreArea())
+				{
+					scanScene();
+				}
 			}
 		});
 	}
@@ -293,6 +298,11 @@ public class BloodShardAlarmPlugin extends Plugin
 	@Subscribe
 	public void onItemSpawned(ItemSpawned event)
 	{
+		if (!inVyreArea())
+		{
+			return;
+		}
+
 		TileItem item = event.getItem();
 		trackLoot(event.getTile().getWorldLocation(), item);
 		if (!isTrackable(item))
@@ -368,7 +378,7 @@ public class BloodShardAlarmPlugin extends Plugin
 			addShards(count - previous);
 		}
 
-		if (config.notifyInventory() && !isBankOpen())
+		if (config.notifyInventory() && !isBankOpen() && inVyreArea())
 		{
 			chat("You got a blood shard!");
 			notifier.notify(config.notification(), "You got a blood shard!");
@@ -414,7 +424,22 @@ public class BloodShardAlarmPlugin extends Plugin
 			pendingChecks.addAll(shardTiles.keySet());
 		}
 
-		checkLowStats();
+		if (!inVyreArea())
+		{
+			groundLoot.clear();
+			hpLow = false;
+			prayerLow = false;
+			if (!shardTiles.isEmpty())
+			{
+				shardTiles.clear();
+				pendingChecks.clear();
+				chat("You left Darkmeyer, so the alarm has stopped.");
+			}
+		}
+		else
+		{
+			checkLowStats();
+		}
 		countPendingShards();
 		syncFromCollectionLog();
 		resolvePending(false);
@@ -653,6 +678,20 @@ public class BloodShardAlarmPlugin extends Plugin
 			lastLootSoundTick = tick;
 			playSound(Slot.LOOT);
 		}
+	}
+
+	private boolean inVyreArea()
+	{
+		if (!config.vyreAreasOnly())
+		{
+			return true;
+		}
+		if (client.getLocalPlayer() == null)
+		{
+			return false;
+		}
+		WorldPoint wp = WorldPoint.fromLocalInstance(client, client.getLocalPlayer().getLocalLocation());
+		return wp != null && VYRE_REGIONS.contains(wp.getRegionID());
 	}
 
 	private boolean isTrackable(TileItem item)

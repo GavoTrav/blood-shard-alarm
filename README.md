@@ -29,6 +29,12 @@ alch or sell it. Tick what to highlight on the floor, and which drops should pla
 Optional sounds for when your hitpoints or prayer drop below a level you set.
 Both are off by default.
 
+## Darkmeyer only
+
+By default everything only runs in Darkmeyer, where the vyres are, so you won't get
+loot highlights or low HP sounds anywhere else. Untick "Only in Darkmeyer" at the top
+of the settings to use it anywhere.
+
 ## Sounds
 
 Pick from a soft chime, bell, gentle ping, heartbeat, loud alarm or the in-game ding,

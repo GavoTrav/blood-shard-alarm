@@ -28,6 +28,17 @@ public interface BloodShardAlarmConfig extends Config
 	String lootSection = "loot";
 
 	@ConfigItem(
+		keyName = "vyreAreasOnly",
+		name = "Only in Darkmeyer",
+		description = "Only run the alarms, low HP/prayer sounds and loot highlights in Darkmeyer, where the vyres are. Untick to use them anywhere.",
+		position = -1
+	)
+	default boolean vyreAreasOnly()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "notification",
 		name = "Notification",
 		description = "Desktop notification sent when a blood shard drops (see 'Desktop notify every' for repeats)",
